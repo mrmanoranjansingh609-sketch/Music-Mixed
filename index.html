@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rajput Music - अपना संगीत, अपना अंदाज़</title>
+<meta name="description" content="Rajput Music Android app. Royal sound. Free forever. Download APK.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:Roboto,Arial,sans-serif;color:#f3e6c4;background:#05050a;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:#05050a;overflow:hidden}
+.bg i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.35;animation:flow 18s ease-in-out infinite alternate}
+.bg i:nth-child(1){background:#2a1a5e;top:-20%;left:-20%}
+.bg i:nth-child(2){background:#7a5a10;bottom:-25%;right:-20%;animation-duration:22s}
+.bg i:nth-child(3){background:#4b1030;top:30%;left:30%;animation-duration:26s}
+@keyframes flow{0%{transform:translate(0,0) scale(1)}50%{transform:translate(18vw,-10vh) scale(1.25)}100%{transform:translate(-14vw,14vh) scale(.9)}}
+.wrap{max-width:480px;margin:0 auto;padding:40px 20px;text-align:center}
+.cap{letter-spacing:4px;font-size:13px;color:#d9b45a}
+h1{font-family:Georgia,serif;font-weight:400;font-size:40px;margin:12px 0 4px}
+h2{color:#f0c35a;font-size:26px;font-weight:600}
+.tag{color:#b3aed0;margin:12px 0 24px}
+.btn{position:relative;display:inline-block;overflow:hidden;padding:15px 34px;border-radius:40px;background:linear-gradient(#f2cd6b,#cf9a2e);color:#2a1a00;font-size:18px;text-decoration:none;box-shadow:0 0 28px rgba(240,195,90,.55);transition:transform .15s}
+.btn:active{transform:scale(.94)}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.7);transform:scale(0);animation:rip .6s linear}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.pt{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:9}
+.phone{margin:34px auto 22px;width:240px;padding:10px;border-radius:34px;background:#0a0a0e;border:2px solid #2a2635;box-shadow:0 0 60px rgba(120,80,200,.25)}
+.phone img{width:100%;display:block;border-radius:24px}
+.card{display:flex;gap:14px;align-items:center;text-align:left;margin:12px 0;padding:18px;border-radius:18px;background:rgba(20,20,26,.75);border:1px solid rgba(217,180,90,.3)}
+.card b{display:block;color:#f6e3b0;font-weight:500;font-size:17px}
+.card span{color:#9a95b5;font-size:14px}
+footer{margin-top:30px;padding-top:18px;border-top:1px solid rgba(217,180,90,.25);display:flex;justify-content:space-between;font-size:14px;color:#8d88a8}
+footer a{color:#f0c35a;text-decoration:none;margin-left:14px}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<div class="wrap">
+<div class="cap">RAJPUT MUSIC</div>
+<h1>Rajput Music</h1>
+<h2>अपना संगीत, अपना अंदाज़</h2>
+<p class="tag">Royal sound. Free forever.</p>
+<a class="btn dl" href="APK_LINK_YAHAN">⬇ Download APK</a>
+<div class="phone"><img src="app.jpg" alt="Rajput Music app screenshot"></div>
+<a class="btn dl" href="APK_LINK_YAHAN">⬇ Download APK</a>
+<div style="height:28px"></div>
+<div class="card">🎵<div><b>Free music</b><span>Unlimited royal tracks, no cost</span></div></div>
+<div class="card">📴<div><b>Offline play</b><span>Listen anywhere, anytime</span></div></div>
+<div class="card">✨<div><b>Clean design</b><span>Elegant, distraction-free interface</span></div></div>
+<footer><span>© Rajput Music</span><span><a href="#">Privacy Policy</a><a href="#">Contact</a></span></footer>
+</div>
+<script>
+var cols=['#f2cd6b','#d9435a','#8a5cf0','#ffd98a','#5cc8f0'];
+document.querySelectorAll('.dl').forEach(function(b){
+b.addEventListener('click',function(e){
+var r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';
+var d=Math.max(r.width,r.height);s.style.width=s.style.height=d+'px';
+s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+b.appendChild(s);setTimeout(function(){s.remove()},600);
+for(var i=0;i<40;i++){
+var p=document.createElement('div');p.className='pt';
+p.style.background=cols[i%cols.length];p.style.left=e.clientX+'px';p.style.top=e.clientY+'px';
+document.body.appendChild(p);
+var a=Math.random()*6.28,v=60+Math.random()*140;
+p.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+Math.cos(a)*v+'px,'+Math.sin(a)*v+'px)',opacity:0}],{duration:900,easing:'ease-out'}).onfinish=(function(q){return function(){q.remove()}})(p);
+}
+});
+});
+</script>
+</body>
+</html>
